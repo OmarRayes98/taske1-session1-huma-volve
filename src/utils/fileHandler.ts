@@ -2,12 +2,12 @@ import { promises as fs } from "fs";
 import path from "path";
 import { z } from "zod";
 
-// زوود سكيما للتحقق من المدخلات النصية (Edge Case validation)
-const contentSchema = z.string().min(1, "المحتوى النصي لا يمكن أن يكون فارغاً");
-const filePathSchema = z.string().min(1, "مسار الملف غير صالح");
+// Zod schema for input validation (Edge Case validation)
+const contentSchema = z.string().min(1, "Content cannot be empty");
+const filePathSchema = z.string().min(1, "File path is invalid");
 
 const getSafePath = (filePath: string): string => {
-  filePathSchema.parse(filePath); // التحقق من صلاحية المسار عبر Zod
+  filePathSchema.parse(filePath); // Validate file path validity using Zod
   return path.resolve(filePath);
 };
 
@@ -16,13 +16,13 @@ export const createFile = async (
   content: string,
 ): Promise<void> => {
   try {
-    contentSchema.parse(content); // Edge Case: منع كتابة ملف فارغ
+    contentSchema.parse(content); // Edge Case: Prevent creating an empty file
     const absolutePath = getSafePath(filePath);
     await fs.writeFile(absolutePath, content, "utf8");
 
-    console.log(`تم إنشاء الملف بنجاح في: ${absolutePath}`);
+    console.log(` File created successfully at: ${absolutePath}`);
   } catch (error: any) {
-    console.error(` خطأ أثناء إنشاء الملف: ${error.message}`);
+    console.error(` Error creating file: ${error.message}`);
     throw error;
   }
 };
@@ -33,18 +33,18 @@ export const readFileContent = async (
   try {
     const absolutePath = getSafePath(filePath);
 
-    // Edge Case: التحقق من وجود الملف قبل القراءة لمنع التوقف المفاجئ (Crash)
+    // Edge Case: Check if file exists before reading to prevent crashes
     try {
       await fs.access(absolutePath);
     } catch {
-      console.warn(` تنبيه: الملف غير موجود في المسار المحدد.`);
+      console.warn(` Warning: File does not exist at the specified path.`);
       return null;
     }
 
     const data = await fs.readFile(absolutePath, "utf8");
     return data;
   } catch (error: any) {
-    console.error(` خطأ أثناء قراءة الملف: ${error.message}`);
+    console.error(` Error reading file: ${error.message}`);
     throw error;
   }
 };
@@ -54,13 +54,13 @@ export const appendToFile = async (
   content: string,
 ): Promise<void> => {
   try {
-    contentSchema.parse(content); // Edge Case: منع إضافة نص فارغ
+    contentSchema.parse(content); // Edge Case: Prevent appending empty text
     const absolutePath = getSafePath(filePath);
 
     await fs.appendFile(absolutePath, content, "utf8");
-    console.log(` تم إضافة المحتوى الجديد بنجاح.`);
+    console.log(` New content appended successfully.`);
   } catch (error: any) {
-    console.error(` خطأ أثناء الإضافة للملف: ${error.message}`);
+    console.error(` Error appending to file: ${error.message}`);
     throw error;
   }
 };
@@ -69,18 +69,18 @@ export const deleteFile = async (filePath: string): Promise<void> => {
   try {
     const absolutePath = getSafePath(filePath);
 
-    // Edge Case: التحقق من وجود الملف قبل الحذف لتفادي خطأ (ENOENT)
+    // Edge Case: Check if file exists before deleting to avoid ENOENT errors
     try {
       await fs.access(absolutePath);
     } catch {
-      console.log(` الملف غير موجود بالفعل أو تم حذفه مسبقاً.`);
+      console.log(` File does not exist or has already been deleted.`);
       return;
     }
 
     await fs.unlink(absolutePath);
-    console.log(`تم حذف الملف بنجاح وتنظيف النظام.`);
+    console.log(` File deleted successfully. System cleaned.`);
   } catch (error: any) {
-    console.error(` خطأ أثناء حذف الملف: ${error.message}`);
+    console.error(` Error deleting file: ${error.message}`);
     throw error;
   }
 };
