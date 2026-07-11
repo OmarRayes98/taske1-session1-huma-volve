@@ -1,0 +1,2 @@
+First Content: Welcome to Node.js File System.
+Second Content: This line has been appended successfully.
