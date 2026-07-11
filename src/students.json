@@ -1,0 +1,17 @@
+{
+  "nextId": 4,
+  "students": [
+    {
+      "id": 1,
+      "name": "Omar Rayes",
+      "age": 28,
+      "major": "Software Engineering"
+    },
+    {
+      "id": 3,
+      "name": "Coach",
+      "age": 29,
+      "major": "Software Engineering"
+    }
+  ]
+}
