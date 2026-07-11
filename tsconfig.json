@@ -1,44 +1,14 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
-
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
-
-    // Other Outputs
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
-
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
-    "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
-  }
+    "target": "ES2022" /* تحديد إصدار الجافاسكريبت الناتج */,
+    "module": "NodeNext" /* نظام الموديول الأحدث المتوافق مع الـ ESM */,
+    "moduleResolution": "NodeNext" /* طريقة البحث عن الملفات والمكتبات */,
+    "esModuleInterop": true /* دعم التوافقية بين الأنظمة المختلفة */,
+    "forceConsistentCasingInFileNames": true /* الحساسية لحالة الأحرف في المسارات */,
+    "strict": true /* تفعيل شروط التايبسكريبت الصارمة لحمايتك */,
+    "skipLibCheck": true /* تسريع الأداء بتخطي فحص المكتبات الخارجية */,
+    
+    "types": ["node"] 
+  },
+  "include": ["src/**/*"]
 }
