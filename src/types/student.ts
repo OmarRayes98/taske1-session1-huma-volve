@@ -4,3 +4,8 @@ export interface Student {
   age: number;
   major: string;
 }
+
+export interface DatabaseStructure {
+  nextId: number;
+  students: Student[];
+}
