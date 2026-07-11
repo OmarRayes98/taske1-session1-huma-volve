@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-"part2": "tsx src/filePractice.ts"  },
+    "part2": "tsx src/filePractice.ts",
+    "part3": "tsx src/server.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
